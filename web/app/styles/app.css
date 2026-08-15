@@ -1,0 +1,43 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 100vh;
+}
+
+.app-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-right: 1px solid #3333;
+}
+
+.app-nav a {
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.app-main {
+  padding: 1.5rem 2rem;
+}
+
+.panel {
+  border: 1px solid #3333;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.vault-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr 260px;
+  gap: 1rem;
+}

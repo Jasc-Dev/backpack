@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  web:
+    name: web (Remix)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          # No package-lock.json is committed yet, so npm caching is off until
+          # `npm install` has been run once and the lock file is checked in.
+      - run: npm install
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  api:
+    name: api (Spring Boot)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - run: mvn -B verify
+
+  sync-agent:
+    name: sync-agent (Go)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sync-agent
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+          # No go.sum yet — sync-agent has no external dependencies in this phase.
+          cache: false
+      - run: go build ./...
+      - run: go vet ./...
+      - run: go test ./... -v

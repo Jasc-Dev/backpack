@@ -1,0 +1,37 @@
+# --- Node / Remix (web/) ---
+node_modules/
+web/build/
+web/.cache/
+web/public/build/
+*.tsbuildinfo
+npm-debug.log*
+
+# --- Java / Spring Boot (api/) ---
+api/target/
+api/.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+!api/.mvn/wrapper/maven-wrapper.properties
+
+# --- Go (sync-agent/) ---
+sync-agent/bin/
+sync-agent/*.exe
+sync-agent/*.test
+
+# --- General ---
+.env
+.env.local
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/
+*.iml
+
+# --- Terraform / infra (future) ---
+*.tfstate
+*.tfstate.backup
+.terraform/
+
+# Leftover from initial scaffold transfer — safe to delete this whole folder
+_to_delete/
